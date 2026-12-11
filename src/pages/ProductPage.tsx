@@ -88,7 +88,7 @@ function ProductContent({ product }: { product: CatalogProduct }) {
           <span className="eyebrow"><span className="eyebrow-line" /> {product.family} / Sample catalog</span>
           <h1>{product.title}</h1>
           <p className="product-detail-description">{product.description}</p>
-          <p className={rateDrop ? 'product-detail-price product-detail-rate-drop' : 'product-detail-price'}>{rateDrop && <del>${product.price.toFixed(2)}</del>} ${unitPrice.toFixed(2)} <small>{rateDrop ? 'illustrative demo rate · USD' : 'illustrative API price · USD'}</small></p>
+          <p className={rateDrop ? 'product-detail-price product-detail-rate-drop' : 'product-detail-price'}>{rateDrop && <del>${product.price.toFixed(2)}</del>} ${unitPrice.toFixed(2)} <small>{rateDrop ? 'illustrative demo rate · USD' : 'illustrative sample price · USD'}</small></p>
           <div className="product-detail-actions"><button type="button" className="button button-dark" onClick={() => void share()}><Share2 size={15} /> Share product <ArrowUpRight size={15} /></button><button type="button" className="button button-orange" onClick={() => setSampleRequestOpen(true)}>Touch before you buy <ArrowUpRight size={15} /></button><Link className="text-link" to="/#products">Browse catalog <ArrowLeft size={15} /></Link></div>
           {shareMessage && <p className="share-status-inline" role="status">{shareMessage}</p>}
           <div className="stock-product-panel">

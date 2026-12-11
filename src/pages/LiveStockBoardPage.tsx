@@ -45,7 +45,7 @@ export default function LiveStockBoardPage() {
         {loading ? <p className="product-loading">Loading the demo catalog…</p> : error ? <p className="product-loading">{error}</p> : rows.length === 0 ? <p className="product-loading">No matching products.</p> : <div className="stock-list">{rows.map((item) => <article className="stock-row" key={item.productId}>
           <Link className="stock-row-product" to={productPath(item.product)}><img src={item.product.thumbnail} alt="" loading="lazy" /><span><small>{item.product.family} / DEMO SKU {item.product.id}</small><strong>{item.product.title}</strong><em>Open product details <ArrowUpRight size={12} /></em></span></Link>
           <div className="stock-row-value"><small>ILLUSTRATIVE UNITS</small><strong>{item.quantity.toLocaleString()}</strong><span>{item.quantity > 0 ? 'Sample availability' : 'Sample unavailable'}</span></div>
-          <div className="stock-row-value"><small>ILLUSTRATIVE PRICE</small><strong>${item.price.toFixed(2)}</strong><span>API sample / USD</span></div>
+          <div className="stock-row-value"><small>ILLUSTRATIVE PRICE</small><strong>${item.price.toFixed(2)}</strong><span>demo sample / USD</span></div>
           <div className="stock-alerts"><WhatsAppAlertLink product={item.product} condition="restock" compact /><WhatsAppAlertLink product={item.product} condition="price drop" compact /></div>
         </article>)}</div>}
         <div className="stock-board-footnote"><strong>Prototype feed, not a promise of stock.</strong> The sample values on this page are generated for demonstration. No Factori inventory, product price, reservation or automated WhatsApp notification is represented. Connect a verified inventory service before launch.</div>

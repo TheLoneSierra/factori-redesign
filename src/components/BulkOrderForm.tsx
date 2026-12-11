@@ -35,7 +35,7 @@ export default function BulkOrderForm({ products, selectedProductId, onSelectedP
         <button className="button button-dark bulk-submit" type="submit">Prepare quote brief <ArrowRight size={16} /></button>
       </form>
       {draft && <div className="quote-preview" role="status" aria-live="polite"><span className="quote-preview-check"><Check size={16} /></span><div><strong>Your brief is ready to review.</strong><p>{selectedProduct?.title} · {quantity} pieces · {mode === 'custom' ? 'Made to order' : 'Ready stock'} · {businessEmail}{notes ? ` · ${notes}` : ''}</p><small>Sample catalog item only. This does not include a quote or place an order.</small><a href="https://factori.com/get-quote" target="_blank" rel="noreferrer">Continue to Factori’s quote form <ArrowRight size={14} /></a></div></div>}
-      <p className="bulk-disclaimer">Prices and product availability in this prototype come from a sample API. Factori confirms real bulk orders and pricing directly.</p>
+      <p className="bulk-disclaimer">Prices and product availability in this prototype are illustrative demo data. Factori confirms real bulk orders and pricing directly.</p>
     </div>
   </section>
 }
