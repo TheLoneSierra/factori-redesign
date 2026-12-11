@@ -2,7 +2,9 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 const out = path.resolve('dist')
-const origin = (process.env.VITE_SITE_URL || 'http://localhost:5173').replace(/\/$/, '')
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL
+const defaultOrigin = vercelHost ? `https://${vercelHost}` : 'http://localhost:5173'
+const origin = (process.env.VITE_SITE_URL || defaultOrigin).replace(/\/$/, '')
 const catalogUrl = 'https://dummyjson.com/products?limit=0&select=id,title,description,category,price,rating,thumbnail,images'
 const familyCategories = new Set([
   'mens-shirts', 'mens-shoes', 'tops', 'womens-dresses', 'womens-shoes', 'womens-bags',

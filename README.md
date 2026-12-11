@@ -4,7 +4,9 @@
 
 `npm run build` creates static product URL directories from the illustrative DummyJSON catalog when the endpoint is reachable. Each page includes product-specific Open Graph and Twitter metadata, a canonical URL, and an image in the initial HTML response so messaging crawlers can render a product card. A small local SEO cache keeps share previews buildable when the API is offline; after an online build, `npm run refresh:seo-cache` can refresh it. The sample product pages use `noindex` because this catalog is not Factori inventory or pricing. The generated sitemap contains the home page only.
 
-Before deployment, set `VITE_SITE_URL` to the public HTTPS origin for this prototype. The build defaults to `http://localhost:5173` for local preview URLs. The product catalog is fetched from DummyJSON at build time and runtime.
+On Vercel, the build uses the project's production domain for canonical URLs and share previews automatically. Set `VITE_SITE_URL` only if you need to override that domain. Local builds default to `http://localhost:5173`. The product catalog is fetched from DummyJSON at build time and runtime, with a local cache fallback for static page generation.
+
+Vercel uses the included `vercel.json` SPA rewrite so direct visits to React Router paths such as `/live-stock-board` load correctly. Product-specific static preview pages are generated under `dist/products/` during the build.
 
 ## Stock board demo
 
